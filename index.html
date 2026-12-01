@@ -575,7 +575,7 @@ function hwBuild(key,n){
 
 /* ---- storage: this device first, then sent to the teacher's Google Sheet ---- */
 /* Dán URL "ứng dụng web" của Apps Script (kết thúc bằng /exec) vào dòng dưới */
-const API_URL='https://script.google.com/macros/s/AKfycbwr__BX4rGm-DPSV8Cm9_7PwNZF2AAqtL2PfGUCqapLso-RMf5Ojy9MjF5sudt0Fyjs8g/exec';
+const API_URL='https://script.google.com/macros/s/AKfycbyun2MPvK7Nc_GT1mGLtZgBAO-ODQSXWgJyNZqrZ_QDZtXvDDqgSORImvHSDhu2S3cEpw/exec';
 const apiReady=()=>/^https:\/\/script\.google\.com\//.test(API_URL);
 async function api(body){
   const r=await Promise.race([fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}),timeout(20000)]);
