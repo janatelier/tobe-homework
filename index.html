@@ -695,9 +695,18 @@ async function hwStudent(name){
   <div class="panel center">${mascot('happy')}<h2>Hi, ${esc(name)}!</h2>
   <div class="atts">${done.length?done.map(d=>`<div class="att"><b>Try ${d.n}</b><span>${d.score} / ${d.total}</span></div>`).join(''):'<p class="hint">No tries yet. · Học viên chưa làm lượt nào.</p>'}</div>
   ${netNote()}
+  ${(apiReady()&&HW.net==='fail')?'<div class="row-btns"><button class="cta sky" id="resend">Send again · Gửi lại</button></div>':''}
   <div class="row-btns">${action}<button class="cta alt" id="chg">Not you? Change name</button></div></div>`);
   bindBack();
   $('#chg').onclick=hwHome;
+  const rs=$('#resend');
+  if(rs)rs.onclick=async()=>{
+    rs.disabled=true;rs.textContent='Sending… · Đang gửi…';
+    HW.net='saving';HW.key=key;HW.dirty=true;pump();
+    for(let k=0;k<220&&(HW.busy||HW.dirty);k++)await sleep(100);
+    if(HW.net==='ok')hwStudent(name);
+    else{rs.disabled=false;rs.textContent='Send again · Gửi lại';HW.net='fail'}
+  };
   const go=$('#go');
   if(go)go.onclick=()=>{
     const r=HW.doc.students[key]||(HW.doc.students[key]={name,done:[],cur:null});
